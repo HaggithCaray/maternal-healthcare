@@ -52,7 +52,9 @@ class ChildHealthController extends Controller
         [$patient, $siblings] = $this->selectChild($request);
 
         if (!$patient) {
-            return redirect()->route($this->homeRoute())->with('error', 'Child record not found.');
+            return $request->query('id') === null
+                ? view('child-empty', ['title' => 'Growth'])
+                : redirect()->route($this->homeRoute())->with('error', 'Child record not found.');
         }
 
         $this->authorize('view', $patient);
@@ -127,7 +129,9 @@ class ChildHealthController extends Controller
         [$patient, $siblings] = $this->selectChild($request);
 
         if (!$patient) {
-            return redirect()->route($this->homeRoute())->with('error', 'Child immunization record not found.');
+            return $request->query('id') === null
+                ? view('child-empty', ['title' => 'Immunization'])
+                : redirect()->route($this->homeRoute())->with('error', 'Child immunization record not found.');
         }
 
         $this->authorize('view', $patient);
