@@ -114,9 +114,8 @@
                             <p class="font-label-md text-label-md text-on-surface">{{ auth()->user()?->name ?? 'Maria Santos' }}</p>
                             <p class="text-label-sm text-on-surface-variant">{{ auth()->user()?->roleLabel() }}</p>
                         </div>
-                        <div class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-primary-container flex items-center justify-center font-bold text-primary text-sm border-2 border-primary/20 shrink-0">
-                            {{ strtoupper(substr(auth()->user()?->name ?? 'M', 0, 2)) }}
-                        </div>
+                        <img src="{{ asset('images/avatars/' . (auth()->user()?->isAdmin() ? 'health-worker' : 'patient') . '.png') }}"
+                             alt="{{ auth()->user()?->roleLabel() }}" width="48" height="48" class="w-10 h-10 md:w-12 md:h-12 rounded-full shrink-0">
                         <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200" id="chevron-icon">expand_more</span>
                     </div>
                     <div id="user-menu" class="hidden absolute right-0 top-full mt-2 w-52 bg-surface-container-low rounded-xl soft-drop-shadow border border-outline-variant/20 py-2 z-50">
