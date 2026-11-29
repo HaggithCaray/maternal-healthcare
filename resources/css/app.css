@@ -7,3 +7,15 @@
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
 @source '../js/**/*.js';
+
+/*
+ * The faint border shades used on cards, panels and table rows disappear against the pale
+ * background, so draw them at full strength. Deliberately outside a layer to win over utilities.
+ */
+[class*='border-outline-variant/'] {
+    border-color: var(--color-outline-variant);
+}
+
+[class*='divide-outline-variant/'] > :not(:last-child) {
+    border-color: var(--color-outline-variant);
+}
